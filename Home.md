@@ -120,6 +120,57 @@ ax2.set_title('After Vector Normalization')
 sns.kdeplot(scaled_norm_c, ax=ax2)
 plt.show()
 
+#Encode column where their datatype is string
+from sklearn.preprocessing import OrdinalEncoder
+
+#Gender
+oe = OrdinalEncoder()
+oe.fit(df['Gender'].values.reshape(-1,1))
+df['Gender'] = oe.fit_transform(df['Gender'].values.reshape(-1,1))
+print(df['Gender'])
+
+#EthnicGroup
+oe = OrdinalEncoder()
+oe.fit(df['EthnicGroup'].values.reshape(-1,1))
+df['EthnicGroup'] = oe.fit_transform(df['EthnicGroup'].values.reshape(-1,1))
+
+#ParentEduc
+ParentEduc_mapping = {'some high school':0,'high school':1,'some college':2,"associate's degree":3,"bachelor's degree":4,"master's degree":5}
+df['ParentEduc'] = df['ParentEduc'].map(ParentEduc_mapping)
+
+#LunchType
+oe = OrdinalEncoder()
+oe.fit(df['LunchType'].values.reshape(-1,1))
+df['LunchType'] = oe.fit_transform(df['LunchType'].values.reshape(-1,1))
+
+#TestPrep
+oe = OrdinalEncoder()
+oe.fit(df['TestPrep'].values.reshape(-1,1))
+df['TestPrep'] = oe.fit_transform(df['TestPrep'].values.reshape(-1,1))
+
+#ParentMaritalStatus
+oe = OrdinalEncoder()
+oe.fit(df['ParentMaritalStatus'].values.reshape(-1,1))
+df['ParentMaritalStatus'] = oe.fit_transform(df['ParentMaritalStatus'].values.reshape(-1,1))
+
+#PracticeSport
+PracticeSport_mapping = {'never':0,'sometimes':1,'regularly':2}
+df['PracticeSport'] = df['PracticeSport'].map(PracticeSport_mapping)
+
+#IsFirstChild
+oe = OrdinalEncoder()
+oe.fit(df['IsFirstChild'].values.reshape(-1,1))
+df['IsFirstChild'] = oe.fit_transform(df['IsFirstChild'].values.reshape(-1,1))
+
+#TransportMeans
+oe = OrdinalEncoder()
+oe.fit(df['TransportMeans'].values.reshape(-1,1))
+df['TransportMeans'] = oe.fit_transform(df['TransportMeans'].values.reshape(-1,1))
+
+#WklyStudyHours
+WklyStudyHours_mapping = {'< 5':0,'5 - 10':1,'> 10':2}
+df['WklyStudyHours'] = df['WklyStudyHours'].map(WklyStudyHours_mapping)
+
 ```
 ### Output
 ```
