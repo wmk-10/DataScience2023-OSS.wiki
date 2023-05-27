@@ -41,7 +41,7 @@ print("SVM (RobustScaled) Mean accuracy:", np.mean(svc_robust_accuracy_scores))
 ```
 
 ### Output
-```ruby
+```
 Random Forest (MinMaxScaled) Accuracy scores: [0.57918106 0.58425857 0.5780903  0.58894646 0.57463607]
 Random Forest (MinMaxScaled) Mean accuracy: 0.5810224929160747
 Random Forest (RobustScaled) Accuracy scores: [0.57893439 0.59018011 0.57932396 0.58869973 0.57685665]
@@ -174,5 +174,5 @@ print("Mean accuracy:", np.mean(accuracy_scores))
 ```
 ### Output
 ```
-![image](https://github.com/wmk-10/DataScience2023-OSS/assets/120302973/ec09717b-d9e3-4c5c-9cae-bbc50f5dc333)
+![화면 캡처 2023-05-27 120924](https://github.com/wmk-10/DataScience2023-OSS/assets/120302973/fd969bee-e4a3-407f-9f9d-6a276e73d654)
 ```
