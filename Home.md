@@ -181,7 +181,8 @@ Mean accuracy: 0.5899536615912179
 
 ***
 
-# 5. Min-Max Scaling + Ordinal Encoding + Leave One Out Evaluation - Accuracy: 0.588 ### Input
+# 5. Min-Max Scaling + Ordinal Encoding + Leave One Out Evaluation - Accuracy: 0.588 
+### Input
 ```ruby
 from sklearn.preprocessing import StandardScaler
 from sklearn.preprocessing import MinMaxScaler
