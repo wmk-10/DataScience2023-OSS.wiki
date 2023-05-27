@@ -4,35 +4,35 @@
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 
-# Apply MinMaxScaler
+#Apply MinMaxScaler
 min_max_scaler = MinMaxScaler()
 X_min_max = min_max_scaler.fit_transform(X)
 
-# Apply RobustScaler
+#Apply RobustScaler
 robust_scaler = RobustScaler()
 X_robust = robust_scaler.fit_transform(X)
 
-# Random Forest with MinMaxScaled data
+#Random Forest with MinMaxScaled data
 rf = RandomForestClassifier()
 rf_min_max_accuracy_scores = cross_val_score(rf, X_min_max, y_grade, cv=k)
 rf_min_max_y_pred = cross_val_predict(rf, X_min_max, y_grade, cv=k)
 print("Random Forest (MinMaxScaled) Accuracy scores:", rf_min_max_accuracy_scores)
 print("Random Forest (MinMaxScaled) Mean accuracy:", np.mean(rf_min_max_accuracy_scores))
 
-# Random Forest with RobustScaled data
+#Random Forest with RobustScaled data
 rf_robust_accuracy_scores = cross_val_score(rf, X_robust, y_grade, cv=k)
 rf_robust_y_pred = cross_val_predict(rf, X_robust, y_grade, cv=k)
 print("Random Forest (RobustScaled) Accuracy scores:", rf_robust_accuracy_scores)
 print("Random Forest (RobustScaled) Mean accuracy:", np.mean(rf_robust_accuracy_scores))
 
-# SVM with MinMaxScaled data
+#SVM with MinMaxScaled data
 svc = SVC()
 svc_min_max_accuracy_scores = cross_val_score(svc, X_min_max, y_grade, cv=k)
 svc_min_max_y_pred = cross_val_predict(svc, X_min_max, y_grade, cv=k)
 print("SVM (MinMaxScaled) Accuracy scores:", svc_min_max_accuracy_scores)
 print("SVM (MinMaxScaled) Mean accuracy:", np.mean(svc_min_max_accuracy_scores))
 
-# SVM with RobustScaled data
+#SVM with RobustScaled data
 svc_robust_accuracy_scores = cross_val_score(svc, X_robust, y_grade, cv=k)
 svc_robust_y_pred = cross_val_predict(svc, X_robust, y_grade, cv=k)
 print("SVM (RobustScaled) Accuracy scores:", svc_robust_accuracy_scores)
