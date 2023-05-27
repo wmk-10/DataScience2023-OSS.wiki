@@ -343,7 +343,7 @@ ax3.set_title('After Standard Scaling')
 sns.kdeplot(X_c, ax=ax3)
 plt.show()
 
-(*) 참조: http://benalexkeen.com/feature-scaling-with-scikit-learn/ 
+_#(*) 참조: http://benalexkeen.com/feature-scaling-with-scikit-learn/_ 
 
 #Encode column where their datatype is string
 from sklearn.preprocessing import OrdinalEncoder
