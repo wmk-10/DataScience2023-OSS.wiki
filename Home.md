@@ -173,5 +173,6 @@ print("Accuracy scores:", accuracy_scores)
 print("Mean accuracy:", np.mean(accuracy_scores))
 ```
 ### Output
-```![5. Output]("C:\Users\jhmk1\OneDrive\바탕 화면\화면 캡처 2023-05-27 120924.png")
+```
+Mean accuracy: 0.5882741550017071
 ```
