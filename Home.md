@@ -1,6 +1,6 @@
 # 1. SVM + Robust Scaling - Accuracy: 0.596
 ### Input
-` 
+```
 from sklearn.preprocessing import MinMaxScaler, RobustScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
@@ -38,7 +38,7 @@ svc_robust_accuracy_scores = cross_val_score(svc, X_robust, y_grade, cv=k)
 svc_robust_y_pred = cross_val_predict(svc, X_robust, y_grade, cv=k)
 print("SVM (RobustScaled) Accuracy scores:", svc_robust_accuracy_scores)
 print("SVM (RobustScaled) Mean accuracy:", np.mean(svc_robust_accuracy_scores))
-`
+```
 ### Output
 Random Forest (MinMaxScaled) Accuracy scores: [0.57918106 0.58425857 0.5780903  0.58894646 0.57463607]
 Random Forest (MinMaxScaled) Mean accuracy: 0.5810224929160747
