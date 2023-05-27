@@ -41,7 +41,7 @@ print("SVM (RobustScaled) Mean accuracy:", np.mean(svc_robust_accuracy_scores))
 ```
 
 ### Output
-```
+```ruby
 Random Forest (MinMaxScaled) Accuracy scores: [0.57918106 0.58425857 0.5780903  0.58894646 0.57463607]
 Random Forest (MinMaxScaled) Mean accuracy: 0.5810224929160747
 Random Forest (RobustScaled) Accuracy scores: [0.57893439 0.59018011 0.57932396 0.58869973 0.57685665]
@@ -56,8 +56,123 @@ Accuracy scores: [0.57671436 0.582038   0.57414261 0.57241549 0.5788305 ]
 
 ***
 
-
 # 2. bagging(n_estimators=11) + knn(n_neighbors=108) - Accuracy: 0.594
+### Input
+```ruby
+```
+### Output
+```ruby
+```
+
+***
+
 # 3. voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7)) - Accuracy: 0.593
+### Input
+```ruby
+```
+### Output
+```ruby
+```
+
+***
+
 # 4. Ordinal Encoding + Log Scaling - Accuracy: 0.589
-# 5. Min-Max Scaling + Ordinal Encoding + Leave One Out Evaluation - Accuracy: 0.588 
+### Input
+```ruby
+```
+### Output
+```ruby
+```
+
+***
+
+# 5. Min-Max Scaling + Ordinal Encoding + Leave One Out Evaluation - Accuracy: 0.588 ### Input
+```ruby
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.preprocessing import RobustScaler
+import seaborn as sns
+
+mms = MinMaxScaler()
+rs = RobustScaler()
+scaled_mm = mms.fit_transform(X)
+scaled_rbs = rs.fit_transform(X)
+X = StandardScaler().fit_transform(X)
+
+X_c = pd.DataFrame(X, columns=['Gender', 'EthnicGroup', 'ParentEduc', 'LunchType', 'TestPrep', 'WklyStudyHours'])
+scaled_mm_c = pd.DataFrame(scaled_mm, columns=['Gender', 'EthnicGroup', 'ParentEduc', 'LunchType', 'TestPrep', 'WklyStudyHours'])
+scaled_rbs_c = pd.DataFrame(scaled_rbs, columns=['Gender', 'EthnicGroup', 'ParentEduc', 'LunchType', 'TestPrep', 'WklyStudyHours'])
+
+fig, (ax1, ax2, ax3) = plt.subplots(ncols=3, figsize=(6,5))
+ax1.set_title('After Min-MaxScaling')
+sns.kdeplot(scaled_mm_c, ax=ax1)
+ax2.set_title('After Robust Scaling')
+sns.kdeplot(scaled_rbs_c, ax=ax2)
+ax3.set_title('After Standard Scaling')
+sns.kdeplot(X_c, ax=ax3)
+plt.show()
+
+#Encode column where their datatype is string
+from sklearn.preprocessing import OrdinalEncoder
+
+#Gender
+oe = OrdinalEncoder()
+oe.fit(df['Gender'].values.reshape(-1,1))
+df['Gender'] = oe.fit_transform(df['Gender'].values.reshape(-1,1))
+print(df['Gender'])
+
+#EthnicGroup
+oe = OrdinalEncoder()
+oe.fit(df['EthnicGroup'].values.reshape(-1,1))
+df['EthnicGroup'] = oe.fit_transform(df['EthnicGroup'].values.reshape(-1,1))
+
+#ParentEduc
+ParentEduc_mapping = {'some high school':0,'high school':1,'some college':2,"associate's degree":3,"bachelor's degree":4,"master's degree":5}
+df['ParentEduc'] = df['ParentEduc'].map(ParentEduc_mapping)
+
+#LunchType
+oe = OrdinalEncoder()
+oe.fit(df['LunchType'].values.reshape(-1,1))
+df['LunchType'] = oe.fit_transform(df['LunchType'].values.reshape(-1,1))
+
+#TestPrep
+oe = OrdinalEncoder()
+oe.fit(df['TestPrep'].values.reshape(-1,1))
+df['TestPrep'] = oe.fit_transform(df['TestPrep'].values.reshape(-1,1))
+
+#ParentMaritalStatus
+oe = OrdinalEncoder()
+oe.fit(df['ParentMaritalStatus'].values.reshape(-1,1))
+df['ParentMaritalStatus'] = oe.fit_transform(df['ParentMaritalStatus'].values.reshape(-1,1))
+
+#PracticeSport
+PracticeSport_mapping = {'never':0,'sometimes':1,'regularly':2}
+df['PracticeSport'] = df['PracticeSport'].map(PracticeSport_mapping)
+
+#IsFirstChild
+oe = OrdinalEncoder()
+oe.fit(df['IsFirstChild'].values.reshape(-1,1))
+df['IsFirstChild'] = oe.fit_transform(df['IsFirstChild'].values.reshape(-1,1))
+
+#TransportMeans
+oe = OrdinalEncoder()
+oe.fit(df['TransportMeans'].values.reshape(-1,1))
+df['TransportMeans'] = oe.fit_transform(df['TransportMeans'].values.reshape(-1,1))
+
+#WklyStudyHours
+WklyStudyHours_mapping = {'< 5':0,'5 - 10':1,'> 10':2}
+df['WklyStudyHours'] = df['WklyStudyHours'].map(WklyStudyHours_mapping)
+
+#Leave one out method
+from sklearn.model_selection import LeaveOneOut
+
+loo = LeaveOneOut()
+accuracy_scores = cross_val_score(knn, pcaX, y_grade, cv=100)
+print("Leave One Out Method")
+print("Accuracy scores:", accuracy_scores)
+print("Mean accuracy:", np.mean(accuracy_scores))
+```
+### Output
+```
+![image](https://github.com/wmk-10/DataScience2023-OSS/assets/120302973/ec09717b-d9e3-4c5c-9cae-bbc50f5dc333)
+```
