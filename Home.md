@@ -58,20 +58,155 @@ Accuracy scores: [0.57671436 0.582038   0.57414261 0.57241549 0.5788305 ]
 
 # 2. bagging(n_estimators=11) + knn(n_neighbors=108) - Accuracy: 0.594
 ### Input
-```ruby
+```
+시각화가 목적이 아니라 생각해 PCA: n_components 0.3 → 0.95로 수정하여 실습
+
+1.
+Decision Tree : max_depth = 7
+k-fold : 5
+Mean accuracy : 0.5858089246930563
+F1 score : 0.59
+
+2.
+Decision Tree : max_depth = 7
+bagging : Decision Tree : n_estimators=10
+Accuracy: 0.5688209176122349
+F1 score : 0.57
+
+3.
+xgboost
+params = {
+    'objective': 'multi:softmax',
+    'num_class': 3,
+    'eval_metric': 'logloss',  # 평가 지표 설정
+    'max_depth': 7,  # 트리의 최대 깊이
+    'eta': 0.1,  # 학습률
+    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+}
+Accuracy : 0.588307844104588
+f1-score : 0.59
+
+4.
+xgboost
+params = {
+    'objective': 'multi:softmax',
+    'num_class': 3,
+    'eval_metric': 'logloss',  # 평가 지표 설정
+    'max_depth': 15,  # 트리의 최대 깊이
+    'eta': 0.005,  # 학습률
+    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+}
+Accuracy: 0.576221016280217
+0.58
+
+5.
+bagging(n_estimators=11) + knn(n_neighbors=101)
+Accuracy: 0.5917612234829798
+f1 score : 0.59
+
+6.
+bagging(n_estimators=11) + knn(n_neighbors=110)
+Accuracy: 0.594
+f1 score : 0.59
+
+7.
+bagging(n_estimators=11) + knn(n_neighbors=108)
+Accuracy: 0.5947212629501727
+f1 score : 0.59
+
+8.
+voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7))
+Accuracy: 0.5932412432165762
+f1 score : 0.59
+
+9.
+A와 C의 데이터 두배 증강
+voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7))
+Accuracy: 0.5106068080907745
+f1 score : 0.51
 ```
 ### Output
-```ruby
+```
+bagging(n_estimators=11) + knn(n_neighbors=108)
+Accuracy: 0.5947212629501727
+f1 score : 0.59
 ```
 
 ***
 
 # 3. voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7)) - Accuracy: 0.593
 ### Input
-```ruby
+```
+시각화가 목적이 아니라 생각해 PCA: n_components 0.3 → 0.95로 수정하여 실습
+1.
+Decision Tree : max_depth = 7
+k-fold : 5
+Mean accuracy : 0.5858089246930563
+F1 score : 0.59
+
+2.
+Decision Tree : max_depth = 7
+bagging : Decision Tree : n_estimators=10
+Accuracy: 0.5688209176122349
+F1 score : 0.57
+
+3.
+xgboost
+params = {
+    'objective': 'multi:softmax',
+    'num_class': 3,
+    'eval_metric': 'logloss',  # 평가 지표 설정
+    'max_depth': 7,  # 트리의 최대 깊이
+    'eta': 0.1,  # 학습률
+    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+}
+Accuracy : 0.588307844104588
+f1-score : 0.59
+
+4.
+xgboost
+params = {
+    'objective': 'multi:softmax',
+    'num_class': 3,
+    'eval_metric': 'logloss',  # 평가 지표 설정
+    'max_depth': 15,  # 트리의 최대 깊이
+    'eta': 0.005,  # 학습률
+    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+}
+Accuracy: 0.576221016280217
+0.58
+
+5.
+bagging(n_estimators=11) + knn(n_neighbors=101)
+Accuracy: 0.5917612234829798
+f1 score : 0.59
+
+6.
+bagging(n_estimators=11) + knn(n_neighbors=110)
+Accuracy: 0.594
+f1 score : 0.59
+
+7.
+bagging(n_estimators=11) + knn(n_neighbors=108)
+Accuracy: 0.5947212629501727
+f1 score : 0.59
+
+8.
+voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7))
+Accuracy: 0.5932412432165762
+f1 score : 0.59
+
+9.
+A와 C의 데이터 두배 증강
+voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7))
+Accuracy: 0.5106068080907745
+f1 score : 0.51
 ```
 ### Output
-```ruby
+```
+voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7))
+Accuracy: 0.5932412432165762
+f1 score : 0.59
 ```
 
 ***
