@@ -1,6 +1,6 @@
 # 1. SVM + Robust Scaling - Accuracy: 0.596
 ### Input
-`from sklearn.preprocessing import MinMaxScaler, RobustScaler
+` from sklearn.preprocessing import MinMaxScaler, RobustScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 
