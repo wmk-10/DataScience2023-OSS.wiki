@@ -173,6 +173,5 @@ print("Accuracy scores:", accuracy_scores)
 print("Mean accuracy:", np.mean(accuracy_scores))
 ```
 ### Output
-```
-![화면 캡처 2023-05-27 120924](https://github.com/wmk-10/DataScience2023-OSS/assets/120302973/fd969bee-e4a3-407f-9f9d-6a276e73d654)
+```![5. Output]("C:\Users\jhmk1\OneDrive\바탕 화면\화면 캡처 2023-05-27 120924.png")
 ```
