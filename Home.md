@@ -79,9 +79,53 @@ Accuracy scores: [0.57671436 0.582038   0.57414261 0.57241549 0.5788305 ]
 # 4. Ordinal Encoding + Log Scaling - Accuracy: 0.589
 ### Input
 ```ruby
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.preprocessing import RobustScaler
+from decimal import *
+from sklearn.preprocessing import Normalizer
+import seaborn as sns
+
+mms = MinMaxScaler()
+rs = RobustScaler()
+norm = Normalizer()
+scaled_mm = mms.fit_transform(X)
+scaled_rbs = rs.fit_transform(X)
+X = StandardScaler().fit_transform(X)
+X_norm = norm.fit_transform(X)
+
+dfLog = df.copy()
+dfLog = pd.concat([dfLog.iloc[:,:5], dfLog.iloc[:,10]], axis=1)
+for i in dfLog:
+    dfLog[i] = np.log(dfLog[i] + 1)
+
+X_c = pd.DataFrame(X, columns=['Gender', 'EthnicGroup', 'ParentEduc', 'LunchType', 'TestPrep', 'WklyStudyHours'])
+scaled_mm_c = pd.DataFrame(scaled_mm, columns=['Gender', 'EthnicGroup', 'ParentEduc', 'LunchType', 'TestPrep', 'WklyStudyHours'])
+scaled_rbs_c = pd.DataFrame(scaled_rbs, columns=['Gender', 'EthnicGroup', 'ParentEduc', 'LunchType', 'TestPrep', 'WklyStudyHours'])
+scaled_norm_c = pd.DataFrame(X_norm, columns=['Gender', 'EthnicGroup', 'ParentEduc', 'LunchType', 'TestPrep', 'WklyStudyHours'])
+
+fig, (ax1, ax2, ax3) = plt.subplots(ncols=3, figsize=(6,5))
+ax1.set_title('After Min-MaxScaling')
+sns.kdeplot(scaled_mm_c, ax=ax1)
+ax2.set_title('After Robust Scaling')
+sns.kdeplot(scaled_rbs_c, ax=ax2)
+ax3.set_title('After Standard Scaling')
+sns.kdeplot(X_c, ax=ax3)
+plt.show()
+
+fig, (ax1, ax2) = plt.subplots(ncols=2, figsize=(6,5))
+ax1.set_title('After Log Scaling')
+sns.kdeplot(dfLog, ax=ax1)
+ax2.set_title('After Vector Normalization')
+sns.kdeplot(scaled_norm_c, ax=ax2)
+plt.show()
+
 ```
 ### Output
-```ruby
+```
+Evaluation Metrics
+Accuracy scores: [0.58904785 0.59782877 0.58721934 0.59363434 0.582038]
+Mean accuracy: 0.5899536615912179
 ```
 
 ***
