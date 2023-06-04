@@ -59,7 +59,7 @@ Accuracy scores: [0.57671436 0.582038   0.57414261 0.57241549 0.5788305 ]
 # 2. bagging(n_estimators=11) + knn(n_neighbors=108) - Accuracy: 0.594
 ### Input
 ```
-시각화가 목적이 아니라 생각해 PCA: n_components 0.3 → 0.95로 수정하여 실습
+We thought visualization wasn’t the goal, so we modified n_components 0.3 → 0.95
 
 1.
 Decision Tree : max_depth = 7
@@ -78,10 +78,10 @@ xgboost
 params = {
     'objective': 'multi:softmax',
     'num_class': 3,
-    'eval_metric': 'logloss',  # 평가 지표 설정
-    'max_depth': 7,  # 트리의 최대 깊이
-    'eta': 0.1,  # 학습률
-    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+    'eval_metric': 'logloss',  # set evaluation metrics
+    'max_depth': 7,  # maximum depth of the tree
+    'eta': 0.1,  # learning rate
+    'gamma': 0.1  # Minimum loss reduction value for tree node segmentation
 }
 Accuracy : 0.588307844104588
 f1-score : 0.59
@@ -91,10 +91,10 @@ xgboost
 params = {
     'objective': 'multi:softmax',
     'num_class': 3,
-    'eval_metric': 'logloss',  # 평가 지표 설정
-    'max_depth': 15,  # 트리의 최대 깊이
-    'eta': 0.005,  # 학습률
-    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+    'eval_metric': 'logloss',  # set evaluation metrics
+    'max_depth': 15,  # maximum depth of the tree
+    'eta': 0.005,  # learning rate
+    'gamma': 0.1  # Minimum loss reduction value for tree node segmentation
 }
 Accuracy: 0.576221016280217
 0.58
@@ -120,7 +120,7 @@ Accuracy: 0.5932412432165762
 f1 score : 0.59
 
 9.
-A와 C의 데이터 두배 증강
+Double the data augmentation for A and C
 voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7))
 Accuracy: 0.5106068080907745
 f1 score : 0.51
@@ -137,7 +137,8 @@ f1 score : 0.59
 # 3. voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7)) - Accuracy: 0.593
 ### Input
 ```
-시각화가 목적이 아니라 생각해 PCA: n_components 0.3 → 0.95로 수정하여 실습
+We thought visualization wasn’t the goal, so we modified n_components 0.3 → 0.95
+
 1.
 Decision Tree : max_depth = 7
 k-fold : 5
@@ -155,10 +156,10 @@ xgboost
 params = {
     'objective': 'multi:softmax',
     'num_class': 3,
-    'eval_metric': 'logloss',  # 평가 지표 설정
-    'max_depth': 7,  # 트리의 최대 깊이
-    'eta': 0.1,  # 학습률
-    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+    'eval_metric': 'logloss',  # set evaluation metrics
+    'max_depth': 7,  # maximum depth of the tre
+    'eta': 0.1,  # learning rate
+    'gamma': 0.1  # Minimum loss reduction value for tree node segmentation
 }
 Accuracy : 0.588307844104588
 f1-score : 0.59
@@ -168,10 +169,10 @@ xgboost
 params = {
     'objective': 'multi:softmax',
     'num_class': 3,
-    'eval_metric': 'logloss',  # 평가 지표 설정
-    'max_depth': 15,  # 트리의 최대 깊이
-    'eta': 0.005,  # 학습률
-    'gamma': 0.1  # 트리 노드 분할을 위한 최소 손실 감소 값
+    'eval_metric': 'logloss',  #set evaluation metrics
+    'max_depth': 15,  # maximum depth of the tree
+    'eta': 0.005,  # learning rate
+    'gamma': 0.1  # Minimum loss reduction value for tree node segmentation
 }
 Accuracy: 0.576221016280217
 0.58
@@ -197,7 +198,7 @@ Accuracy: 0.5932412432165762
 f1 score : 0.59
 
 9.
-A와 C의 데이터 두배 증강
+Double the data augmentation for A and C
 voting(bagging(n_estimators=11) + knn(n_neighbors=108) + bagging(n_estimators=11) + knn(max_depth=7))
 Accuracy: 0.5106068080907745
 f1 score : 0.51
